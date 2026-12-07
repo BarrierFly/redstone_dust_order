@@ -1,4 +1,4 @@
-# 红石粉更新顺序 · Redstone Dust Update Order
+# RGB石 · 红石粉更新顺序
 
 按 **原版更新红石粉及其六个邻居的先后顺序** 给每一块红石粉染色，让平时看不见的
 `HashSet` 迭代顺序变成世界里能看出来的纹理。
@@ -18,7 +18,7 @@
 铺一条长红石粉线，就能看出顺序在哪里翻转。
 
 **怎么开启：** 默认关闭。到 *选项 → 控制 → 杂项* 里给
-`redstone_dust_order.key.toggle` 绑一个键，然后按它；或者用 `/rsusoc on`。
+`rgb_stone.key.toggle` 绑一个键，然后按它；或者用 `/rgbstone on`。
 
 ## 兼容
 
@@ -61,14 +61,14 @@
 `mix(原版电平色, 顺序色, alpha)` 混合，这样能保留一点信号强度，同时仍然能读出图案。
 `0` 就是纯原版。
 
-## `/rsusoc`
+## `/rgbstone`
 
 ```
-/rsusoc                      当前设置、顺序总数、配置文件路径
-/rsusoc on | off             开关
-/rsusoc palette <名字>       sim_readable | high_contrast | group3 | fourier
-/rsusoc alpha <0.0 - 1.0>    混色系数
-/rsusoc check                针对你当前所在位置重新推导一遍模型
+/rgbstone                     当前设置、顺序总数、配置文件路径
+/rgbstone on | off            开关
+/rgbstone palette <名字>      sim_readable | high_contrast | group3 | fourier
+/rgbstone alpha <0.0 - 1.0>   混色系数
+/rgbstone check               针对你当前所在位置重新推导一遍模型
 ```
 
 `check` 是有意思的那个。它完全不用查找表、直接从算式重算七个桶号和遍历顺序，确认
@@ -171,9 +171,9 @@ X 方向约 1922 格、Y 约 62 格、Z 只有 2 格，所以实际看到的是�
 
 - 整个模型建立在"原版用 16 桶的 `HashSet`、以 `Vec3i.hashCode()` 为键"之上。如果将来
   原版改了，**这个 mod 会静默失效** —— 它会继续自信地给出错误的颜色。请用
-  `/rsusoc check`，并与模拟器对照。
+  `/rgbstone check`，并与模拟器对照。
 - `redstone_experiments` 实验特性包（26.x）会直接把更新顺序随机化。mod 会检测到并在聊天
-  里警告一次，`/rsusoc check` 也会报告，但**不会自动关闭自己** —— 悄悄改变玩家看到的
+  里警告一次，`/rgbstone check` 也会报告，但**不会自动关闭自己** —— 悄悄改变玩家看到的
   东西，比告诉玩家"这里没有意义"更糟。
 - 26.x 还有一个固定的 `NeighborUpdater.UPDATE_ORDER` 常量，看起来和 `HashSet` 模型矛盾。
   这一点还没有追到结论，见 `AGENTS.md` 的 *未决问题*。

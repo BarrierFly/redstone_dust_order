@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -106,7 +106,7 @@ public final class OrderTint
 			}
 		}), Blocks.REDSTONE_WIRE);
 
-		RedstoneDustOrderClient.LOGGER.info("Redstone dust tint installed ({} tick(s) after startup)", attempts);
+		RgbStoneClient.LOGGER.info("Redstone dust tint installed ({} tick(s) after startup)", attempts);
 	}
 
 	/** True once the tint is actually in place. */

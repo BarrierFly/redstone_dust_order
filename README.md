@@ -1,4 +1,4 @@
-# Redstone Dust Update Order · 红石粉更新顺序
+# RGB Stone
 
 Colours every redstone dust block by **the order vanilla updates its seven
 neighbours in**, so the otherwise invisible `HashSet` iteration pattern becomes
@@ -21,7 +21,7 @@ turns into a readable 3D pattern. Build a long dust line and you can see where t
 update order flips along it.
 
 **Turn it on:** it ships off. Bind a key under *Options → Controls → Miscellaneous*
-(`redstone_dust_order.key.toggle`), then press it. Or use `/rsusoc on`.
+(`rgb_stone.key.toggle`), then press it. Or use `/rgbstone on`.
 
 ## Compatibility
 
@@ -72,14 +72,14 @@ darkest texture gain. The second image is the default over the whole
 blends: `mix(vanillaPowerColour, orderColour, alpha)`. This is how you keep some
 sense of signal strength while still reading the pattern. `0` is pure vanilla.
 
-## `/rsusoc`
+## `/rgbstone`
 
 ```
-/rsusoc                      current settings, order count, config path
-/rsusoc on | off             toggle
-/rsusoc palette <name>       sim_readable | high_contrast | group3 | fourier
-/rsusoc alpha <0.0 - 1.0>    blend factor
-/rsusoc check                re-derive the model for where you are standing
+/rgbstone                     current settings, order count, config path
+/rgbstone on | off            toggle
+/rgbstone palette <name>      sim_readable | high_contrast | group3 | fourier
+/rgbstone alpha <0.0 - 1.0>   blend factor
+/rgbstone check               re-derive the model for where you are standing
 ```
 
 `check` is the interesting one. It recomputes the seven buckets and the traversal
@@ -197,9 +197,9 @@ Both were found by checking rather than by reading, and both are pinned by tests
 - The whole model rests on vanilla routing dust updates through a 16-bucket
   `HashSet` keyed by `Vec3i.hashCode()`. If a future version changes that, this
   mod fails **silently** — it will keep colouring confidently and be wrong. Use
-  `/rsusoc check`, and compare against the simulator.
+  `/rgbstone check`, and compare against the simulator.
 - The `redstone_experiments` feature pack (26.x) randomises update order outright.
-  The mod detects it and warns once in chat, and `/rsusoc check` reports it, but it
+  The mod detects it and warns once in chat, and `/rgbstone check` reports it, but it
   does **not** disable itself — quietly changing what a player sees is worse than
   telling them it is meaningless.
 - 26.x also has a fixed `NeighborUpdater.UPDATE_ORDER` constant that looks like it

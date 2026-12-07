@@ -33,7 +33,7 @@ the constraints on the design are in `README.md`; this file is about how the
 src/main/java/                 version independent; compiled by every branch
   order/                        the model, the table and the four palettes
   client/                       config, render-path state, entry point, self check
-  command/                      /rsusoc
+  command/                      /rgbstone
 
 src/main/java-legacy/          1.19.4 - 1.21.x   tint, mesh rebuild, world warning
 src/main/java-legacy-keys/     1.19.4 - 1.21.1   key binding
@@ -180,12 +180,12 @@ java -cp <test-classpath> dev.redstone_dust_order.tools.SimPaletteDesign <radius
   than `NeighborUpdater`, or the article only describes ≤1.21.x. This does not
   affect the implementation — the algorithm is version independent — but it does
   affect how strongly the README can claim to describe vanilla, and it is why
-  `/rsusoc check` exists and why it is honest about its limits.
+  `/rgbstone check` exists and why it is honest about its limits.
 - **Shader packs.** No verification yet on 1.19.4 or 26.x.
 - **The companion "signal strength" resource pack.** Specified in the design
   notes, deliberately a separate deliverable, not built here. Its load-bearing
   assumption is that `redstone_wire`'s blockstate can match `power`, which vanilla
   never does; worth testing before writing 35 files.
 - **ModMenu integration.** Not implemented. Config is currently reachable only
-  through `/rsusoc` and the config file. Adding it means a ModMenu dependency per
+  through `/rgbstone` and the config file. Adding it means a ModMenu dependency per
   version; decide whether that is worth it.

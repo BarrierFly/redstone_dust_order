@@ -1,0 +1,23 @@
+{
+  "rgb_stone.key.toggle": "切换红石粉更新顺序染色",
+
+  "rgb_stone.palette.sim_readable": "模拟器可读（默认）",
+  "rgb_stone.palette.high_contrast": "高对比",
+  "rgb_stone.palette.group3": "3 组分组（模拟器）",
+  "rgb_stone.palette.fourier": "更新顺序（模拟器，探索用）",
+
+  "rgb_stone.warn.randomized": "[RGB石] 当前世界启用了原版 redstone_experiments 实验特性，红石更新顺序被随机化。本 mod 的染色无法预测随机结果，在这里没有意义。",
+
+  "rgb_stone.command.on": "开启",
+  "rgb_stone.command.off": "关闭",
+  "rgb_stone.command.status": "RGB石 — %s，调色板 %s，混色 α %s",
+  "rgb_stone.command.status_extra": "共 %s 种更新顺序 · 配置文件：%s",
+  "rgb_stone.command.enabled": "已开启红石更新顺序染色。",
+  "rgb_stone.command.disabled": "已关闭红石更新顺序染色。",
+  "rgb_stone.command.palette_set": "调色板已切换为 %s。",
+  "rgb_stone.command.unknown_palette": "未知调色板「%s」。可用值：sim_readable、high_contrast、group3、fourier。",
+  "rgb_stone.command.alpha_set": "混色 α 已设为 %s（0 = 只显示原版颜色，1 = 只显示更新顺序颜色）。",
+  "rgb_stone.command.saved": "已保存。",
+  "rgb_stone.command.check_no_player": "没有玩家可供检查 —— 进入世界后再用 /rgbstone check，就能针对你所在的位置重新推导一遍模型。",
+  "rgb_stone.command.check_failed": "模型自检未通过 —— 查找表已经和生成它的算术对不上了，请反馈。"
+}

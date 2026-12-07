@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -69,6 +69,6 @@ public final class GroupPalette implements Palette
 	@Override
 	public String translationKey()
 	{
-		return "redstone_dust_order.palette.group3";
+		return "rgb_stone.palette.group3";
 	}
 }

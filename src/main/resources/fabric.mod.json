@@ -15,7 +15,7 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.redstone_dust_order.client.RedstoneDustOrderClient"
+      "dev.redstone_dust_order.client.RgbStoneClient"
     ]
   },
 

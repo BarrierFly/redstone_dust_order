@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -37,7 +37,7 @@ import net.fabricmc.loader.api.FabricLoader;
  */
 public final class Config
 {
-	private static final String FILE_NAME = "redstone_dust_order.properties";
+	private static final String FILE_NAME = "rgb_stone.properties";
 
 	public static final boolean DEFAULT_ENABLED = false;
 	public static final OrderKind DEFAULT_KIND = OrderKind.SIM_READABLE;
@@ -114,7 +114,7 @@ public final class Config
 		try (InputStream in = Files.newInputStream(path)) {
 			properties.load(in);
 		} catch (IOException e) {
-			RedstoneDustOrderClient.LOGGER.warn("Could not read {}, keeping defaults", path, e);
+			RgbStoneClient.LOGGER.warn("Could not read {}, keeping defaults", path, e);
 			return;
 		}
 
@@ -122,7 +122,7 @@ public final class Config
 
 		OrderKind parsed = OrderKind.byId(properties.getProperty(KEY_KIND, DEFAULT_KIND.id()));
 		if (parsed == null) {
-			RedstoneDustOrderClient.LOGGER.warn(
+			RgbStoneClient.LOGGER.warn(
 					"Unknown palette '{}', falling back to {}", properties.getProperty(KEY_KIND), DEFAULT_KIND.id());
 			parsed = DEFAULT_KIND;
 		}
@@ -131,7 +131,7 @@ public final class Config
 		try {
 			this.alpha = clamp(Float.parseFloat(properties.getProperty(KEY_ALPHA, Float.toString(DEFAULT_ALPHA))));
 		} catch (NumberFormatException e) {
-			RedstoneDustOrderClient.LOGGER.warn("Bad alpha value, falling back to {}", DEFAULT_ALPHA);
+			RgbStoneClient.LOGGER.warn("Bad alpha value, falling back to {}", DEFAULT_ALPHA);
 			this.alpha = DEFAULT_ALPHA;
 		}
 	}
@@ -149,10 +149,10 @@ public final class Config
 			Files.createDirectories(path.getParent());
 
 			try (OutputStream out = Files.newOutputStream(path)) {
-				properties.store(out, "Redstone Dust Update Order — delete this file to reset");
+				properties.store(out, "RGB Stone — delete this file to reset");
 			}
 		} catch (IOException e) {
-			RedstoneDustOrderClient.LOGGER.warn("Could not write {}", path, e);
+			RgbStoneClient.LOGGER.warn("Could not write {}", path, e);
 		}
 	}
 

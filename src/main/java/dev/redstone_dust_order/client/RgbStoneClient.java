@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -24,7 +24,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.client.Minecraft;
 
-import dev.redstone_dust_order.command.RsusocCommand;
+import dev.redstone_dust_order.command.RgbStoneCommand;
 
 /**
  * Client entry point.
@@ -46,11 +46,11 @@ import dev.redstone_dust_order.command.RsusocCommand;
  *       safe during entrypoints.</li>
  * </ol>
  */
-public class RedstoneDustOrderClient implements ClientModInitializer
+public class RgbStoneClient implements ClientModInitializer
 {
-	public static final String MOD_ID = "redstone_dust_order";
+	public static final String MOD_ID = "rgb_stone";
 
-	public static final Logger LOGGER = LoggerFactory.getLogger("Redstone Dust Update Order");
+	public static final Logger LOGGER = LoggerFactory.getLogger("RGB Stone");
 
 	public static String MOD_VERSION = "unknown";
 
@@ -69,14 +69,14 @@ public class RedstoneDustOrderClient implements ClientModInitializer
 		OrderTint.install();
 		KeyBindings.register();
 
-		RsusocCommand.registerCallback();
+		RgbStoneCommand.registerCallback();
 
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) ->
 				WorldWarnings.onJoinWorld(client.level));
 
-		ClientTickEvents.END_CLIENT_TICK.register(RedstoneDustOrderClient::onEndTick);
+		ClientTickEvents.END_CLIENT_TICK.register(RgbStoneClient::onEndTick);
 
-		LOGGER.info("Redstone Dust Update Order {} ready: {} orders, palette {}, alpha {}",
+		LOGGER.info("RGB Stone {} ready: {} orders, palette {}, alpha {}",
 				MOD_VERSION,
 				dev.redstone_dust_order.order.OrderTable.get().orderCount(),
 				config.kind().id(),

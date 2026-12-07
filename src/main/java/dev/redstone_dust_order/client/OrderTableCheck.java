@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -20,7 +20,7 @@ import dev.redstone_dust_order.order.OrderTable;
  * Runtime check that the 7x16x16 lookup table still agrees with the arithmetic
  * it was generated from.
  *
- * <p>Cheap enough to run on demand from {@code /rsusoc check} (a million
+ * <p>Cheap enough to run on demand from {@code /rgbstone check} (a million
  * comparisons, well under a frame) and it catches the only failure mode that
  * would be genuinely dangerous: someone editing the compressed table by hand and
  * silently colouring the world wrong.

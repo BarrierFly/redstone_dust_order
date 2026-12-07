@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -40,7 +40,7 @@ import net.minecraft.client.KeyMapping;
  */
 public final class KeyBindings
 {
-	static final String TOGGLE_TRANSLATION_KEY = "redstone_dust_order.key.toggle";
+	static final String TOGGLE_TRANSLATION_KEY = "rgb_stone.key.toggle";
 
 	private static KeyMapping toggle;
 

@@ -1,0 +1,23 @@
+{
+  "rgb_stone.key.toggle": "Toggle redstone update-order colouring",
+
+  "rgb_stone.palette.sim_readable": "Simulator readable (default)",
+  "rgb_stone.palette.high_contrast": "High contrast",
+  "rgb_stone.palette.group3": "3-group (simulator)",
+  "rgb_stone.palette.fourier": "Update order (simulator, exploration)",
+
+  "rgb_stone.warn.randomized": "[RGB Stone] This world has the vanilla redstone_experiments feature enabled, which randomises redstone update order. The colouring below cannot predict it and is meaningless here.",
+
+  "rgb_stone.command.on": "on",
+  "rgb_stone.command.off": "off",
+  "rgb_stone.command.status": "RGB Stone — %s, palette %s, alpha %s",
+  "rgb_stone.command.status_extra": "%s distinct update orders · config: %s",
+  "rgb_stone.command.enabled": "Redstone update-order colouring enabled.",
+  "rgb_stone.command.disabled": "Redstone update-order colouring disabled.",
+  "rgb_stone.command.palette_set": "Palette set to %s.",
+  "rgb_stone.command.unknown_palette": "Unknown palette '%s'. Try sim_readable, high_contrast, group3 or fourier.",
+  "rgb_stone.command.alpha_set": "Alpha set to %s (0 = vanilla colour only, 1 = order colour only).",
+  "rgb_stone.command.saved": "Saved.",
+  "rgb_stone.command.check_no_player": "No player to check — standing in a world would let /rgbstone check re-derive the model for your position.",
+  "rgb_stone.command.check_failed": "Model check FAILED — the lookup table no longer matches the arithmetic it was built from. Please report this."
+}

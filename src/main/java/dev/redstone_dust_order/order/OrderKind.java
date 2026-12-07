@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -61,7 +61,7 @@ public enum OrderKind
 		this.id = id;
 	}
 
-	/** Stable identifier used in the config file and in {@code /rsusoc}. */
+	/** Stable identifier used in the config file and in {@code /rgbstone}. */
 	public String id()
 	{
 		return id;

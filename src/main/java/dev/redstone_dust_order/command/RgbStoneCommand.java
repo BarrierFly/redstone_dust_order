@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -33,7 +33,7 @@ import dev.redstone_dust_order.order.OrderKind;
 import dev.redstone_dust_order.order.OrderTable;
 
 /**
- * {@code /rsusoc} — the mod's only in-game surface.
+ * {@code /rgbstone} — the mod's only in-game surface.
  *
  * <p>There is deliberately no debug HUD. This command plus the README carry the
  * same information with none of the per-frame cost. With no arguments it prints
@@ -50,14 +50,14 @@ import dev.redstone_dust_order.order.OrderTable;
  * {@code LiteralArgumentBuilder#literal} is properly generic, and the source type
  * has to be written down explicitly because nothing downstream infers it.
  */
-public final class RsusocCommand
+public final class RgbStoneCommand
 {
-	private RsusocCommand() {}
+	private RgbStoneCommand() {}
 
 	public static void registerCallback()
 	{
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> dispatcher.register(
-				LiteralArgumentBuilder.<FabricClientCommandSource>literal("rsusoc")
+				LiteralArgumentBuilder.<FabricClientCommandSource>literal("rgbstone")
 						.executes(ctx -> status(ctx.getSource()))
 						.then(literal("on").executes(ctx -> setEnabled(ctx.getSource(), true)))
 						.then(literal("off").executes(ctx -> setEnabled(ctx.getSource(), false)))
@@ -84,12 +84,12 @@ public final class RsusocCommand
 	{
 		Config config = Config.INSTANCE;
 
-		source.sendFeedback(Component.translatable("redstone_dust_order.command.status",
+		source.sendFeedback(Component.translatable("rgb_stone.command.status",
 				onOff(config.enabled()),
 				Component.translatable(config.kind().palette().translationKey()),
 				String.format("%.2f", config.alpha())).withStyle(ChatFormatting.GRAY));
 
-		source.sendFeedback(Component.translatable("redstone_dust_order.command.status_extra",
+		source.sendFeedback(Component.translatable("rgb_stone.command.status_extra",
 				Component.literal(String.valueOf(OrderTable.get().orderCount())),
 				Component.literal(config.file().toString())).withStyle(ChatFormatting.DARK_GRAY));
 
@@ -101,8 +101,8 @@ public final class RsusocCommand
 		apply(() -> Config.INSTANCE.setEnabled(value));
 
 		source.sendFeedback(Component.translatable(value
-				? "redstone_dust_order.command.enabled"
-				: "redstone_dust_order.command.disabled"));
+				? "rgb_stone.command.enabled"
+				: "rgb_stone.command.disabled"));
 
 		return 1;
 	}
@@ -112,14 +112,14 @@ public final class RsusocCommand
 		OrderKind kind = OrderKind.byId(name);
 
 		if (kind == null) {
-			source.sendFeedback(Component.translatable("redstone_dust_order.command.unknown_palette", name)
+			source.sendFeedback(Component.translatable("rgb_stone.command.unknown_palette", name)
 					.withStyle(ChatFormatting.RED));
 			return 0;
 		}
 
 		apply(() -> Config.INSTANCE.setKind(kind));
 
-		source.sendFeedback(Component.translatable("redstone_dust_order.command.palette_set",
+		source.sendFeedback(Component.translatable("rgb_stone.command.palette_set",
 				Component.translatable(kind.palette().translationKey())));
 
 		return 1;
@@ -129,7 +129,7 @@ public final class RsusocCommand
 	{
 		apply(() -> Config.INSTANCE.setAlpha(value));
 
-		source.sendFeedback(Component.translatable("redstone_dust_order.command.alpha_set",
+		source.sendFeedback(Component.translatable("rgb_stone.command.alpha_set",
 				String.format("%.2f", Config.INSTANCE.alpha())));
 
 		return 1;
@@ -153,7 +153,7 @@ public final class RsusocCommand
 	private static Component onOff(boolean value)
 	{
 		return Component.translatable(value
-				? "redstone_dust_order.command.on"
-				: "redstone_dust_order.command.off");
+				? "rgb_stone.command.on"
+				: "rgb_stone.command.off");
 	}
 }

@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -25,7 +25,7 @@ import dev.redstone_dust_order.order.OrderTable;
 import dev.redstone_dust_order.order.RedstoneHash;
 
 /**
- * What {@code /rsusoc check} actually checks.
+ * What {@code /rgbstone check} actually checks.
  *
  * <p>Being clear about scope matters more than looking thorough, so: this
  * <em>cannot</em> verify that vanilla really routes dust updates through a
@@ -59,7 +59,7 @@ public final class OrderSelfCheck
 			line(source, "check", "global");
 			line(source, "table agrees with reference arithmetic", tableAgrees ? "yes" : "NO");
 			line(source, "distinct update orders", String.valueOf(OrderTable.get().orderCount()));
-			source.sendFeedback(Component.translatable("redstone_dust_order.command.check_no_player")
+			source.sendFeedback(Component.translatable("rgb_stone.command.check_no_player")
 					.withStyle(ChatFormatting.YELLOW));
 			return;
 		}
@@ -102,7 +102,7 @@ public final class OrderSelfCheck
 				: "positional model applies");
 
 		if (!tableAgrees || referenceKey != tableKey) {
-			source.sendFeedback(Component.translatable("redstone_dust_order.command.check_failed")
+			source.sendFeedback(Component.translatable("rgb_stone.command.check_failed")
 					.withStyle(ChatFormatting.RED));
 		}
 	}

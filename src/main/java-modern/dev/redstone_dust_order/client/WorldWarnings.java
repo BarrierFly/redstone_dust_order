@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -28,7 +28,7 @@ import net.minecraft.world.flag.FeatureFlags;
  * that, so rather than quietly disabling the mod — a silent change to the
  * player's state — we say so in chat when they join a world that has it on.
  *
- * <p>{@code /rsusoc check} reports the same thing, for players who join with the
+ * <p>{@code /rgbstone check} reports the same thing, for players who join with the
  * warning already scrolled off.
  */
 public final class WorldWarnings
@@ -42,7 +42,7 @@ public final class WorldWarnings
 		// 26.x dropped Gui#getChat() in favour of Gui#chatListener(); the second
 		// argument is "overlay", and false means it goes to the chat log only.
 		Minecraft.getInstance().gui.chatListener().handleSystemMessage(
-				Component.translatable("redstone_dust_order.warn.randomized"), false);
+				Component.translatable("rgb_stone.warn.randomized"), false);
 	}
 
 	/** True when this world randomises redstone update order, so colours lie. */

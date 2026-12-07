@@ -1,5 +1,5 @@
 /*
- * This file is part of the Redstone Dust Update Order project.
+ * This file is part of the RGB Stone project.
  *
  * Released into the public domain under the Unlicense.
  * <https://unlicense.org/>
@@ -120,7 +120,7 @@ public final class HighContrastPalette implements Palette
 	@Override
 	public String translationKey()
 	{
-		return "redstone_dust_order.palette.high_contrast";
+		return "rgb_stone.palette.high_contrast";
 	}
 
 	/**

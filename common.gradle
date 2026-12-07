@@ -96,7 +96,7 @@ dependencies {
 	// dependencies
 	// The mod needs fabric-lifecycle-events-v1 (client tick + join),
 	// fabric-key-binding-api-v1 (the toggle key) and fabric-client-command-api-v2
-	// (/rsusoc). The umbrella artifact is used rather than individual modules
+	// (/rgbstone). The umbrella artifact is used rather than individual modules
 	// because the module list and names churn between releases; see AGENTS.md.
 	// Note the mod does NOT use fabric-rendering-v1: the tint is installed
 	// through vanilla's own BlockColors#register, which overwrites by
@@ -106,7 +106,7 @@ dependencies {
 	autoRuntimeOnly "net.fabricmc:fabric-loader:${project.loader_version}"
 }
 
-String LANG_DIR = 'assets/redstone_dust_order/lang'
+String LANG_DIR = 'assets/rgb_stone/lang'
 
 // Per-era sources, see the comment above `eraSourceDirs`.
 // Assigned rather than appended, because `srcDirs +=` reads-modify-writes
