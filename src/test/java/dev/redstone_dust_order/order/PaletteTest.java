@@ -137,6 +137,43 @@ class PaletteTest
 	}
 
 	@Test
+	@DisplayName("the default palette uses all five rare slate steps at the documented band starts")
+	void highContrastRareBandsUseAllFiveSteps()
+	{
+		OrderTable table = OrderTable.get();
+		HighContrastPalette palette = new HighContrastPalette();
+
+		// Band starts are documented as {6,10,14,22,30}: band i covers
+		// [start_i, start_{i+1}). Pin the colour at each start and just below the
+		// next start, independently of how bandForRank computes the band.
+		int[] starts = {6, 10, 14, 22, 30};
+		for (int band = 0; band < starts.length; band++) {
+			int expected = 0xFF000000 | HighContrastPalette.RARE_COLORS[band];
+			assertEquals(expected, palette.color(starts[band]),
+					"band " + band + " should start at rank " + starts[band]);
+			if (band + 1 < starts.length) {
+				assertEquals(expected, palette.color(starts[band + 1] - 1),
+						"rank " + (starts[band + 1] - 1) + " should still be band " + band);
+			}
+		}
+
+		// The last band runs to the rarest order, and band 0 begins exactly at the
+		// first rare order (no dead colour, no off-by-one).
+		assertEquals(0xFF000000 | HighContrastPalette.RARE_COLORS[4],
+				palette.color(table.orderCount() - 1));
+		assertEquals(0xFF000000 | HighContrastPalette.RARE_COLORS[0],
+				palette.color(HighContrastPalette.MAIN_COLORS.length));
+
+		// Every one of the five slate steps actually appears among the rare orders.
+		Set<Integer> used = new HashSet<Integer>();
+		for (int rank = HighContrastPalette.MAIN_COLORS.length; rank < table.orderCount(); rank++) {
+			used.add(Integer.valueOf(palette.color(rank)));
+		}
+		assertEquals(HighContrastPalette.RARE_COLORS.length, used.size(),
+				"a rare slate step is never used");
+	}
+
+	@Test
 	@DisplayName("palettes are reachable by id and unknown ids do not throw")
 	void kindLookup()
 	{

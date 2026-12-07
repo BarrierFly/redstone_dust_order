@@ -68,8 +68,10 @@ public final class HighContrastPalette implements Palette
 	};
 
 	/**
-	 * Where {@link #RARE_COLORS} bands start. Ranks 0..5 are the main orders;
-	 * from rank 6 on we walk through the rare family.
+	 * Where {@link #RARE_COLORS} bands start: band {@code i} covers ranks
+	 * {@code [RARE_BANDS[i], RARE_BANDS[i+1])}, and the last band runs to the end.
+	 * Ranks 0..5 are the main orders, so {@code RARE_BANDS[0]} must equal
+	 * {@code MAIN_COLORS.length} — band 0 begins at the first rare order.
 	 */
 	private static final int[] RARE_BANDS = {6, 10, 14, 22, 30};
 
@@ -92,10 +94,14 @@ public final class HighContrastPalette implements Palette
 
 	private static int bandForRank(int rank)
 	{
-		for (int i = 0; i < RARE_BANDS.length; i++) {
-			if (rank < RARE_BANDS[i]) return i;
+		// RARE_BANDS holds the first rank of each band, so return the highest
+		// band whose start has been reached. Band 0 covers the first rare orders
+		// (RARE_BANDS[0] == MAIN_COLORS.length); scanning downwards keeps every
+		// one of the five slate steps in use.
+		for (int i = RARE_BANDS.length - 1; i > 0; i--) {
+			if (rank >= RARE_BANDS[i]) return i;
 		}
-		return RARE_COLORS.length - 1;
+		return 0;
 	}
 
 	static int opaque(int rgb)
