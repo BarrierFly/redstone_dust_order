@@ -14,10 +14,11 @@ the constraints on the design are in `README.md`; this file is about how the
 
 1. **The model is verified, do not re-derive it.** `src/main/java/.../order/`
    is pure Java with no Minecraft imports. Its correctness is pinned by
-   `RedstoneHashTest`, `OrderTableTest` and `PaletteTest`. If you change anything
-   there, the tests should fail, and that is the point.
+   `RedstoneHashTest`, `OrderTableTest`, `PaletteTest` and
+   `SimReadablePaletteTest`. If you change anything there, the tests should fail,
+   and that is the point.
 2. **Nothing in `order/` may import Minecraft.** That is what makes the model and
-   all three palettes testable without a game on the classpath, and it keeps the
+   all four palettes testable without a game on the classpath, and it keeps the
    hot path free of anything version specific.
 3. **The mod must not touch `assets/minecraft/**`.** It replaces a block tint
    through vanilla's registry and nothing else. That is what lets it coexist
@@ -30,7 +31,7 @@ the constraints on the design are in `README.md`; this file is about how the
 
 ```
 src/main/java/                 version independent; compiled by every branch
-  order/                        the model, the table and the three palettes
+  order/                        the model, the table and the four palettes
   client/                       config, render-path state, entry point, self check
   command/                      /rsusoc
 
@@ -156,6 +157,20 @@ java -cp <test-classpath> dev.redstone_dust_order.tools.TablePngDump out.png [pa
 Modes 3 and 6 come out half black: those are the `(mode, A)` pairs no real
 position can reach, because `A` is the low 4 bits of `L` and those two modes only
 trigger at a single `L`.
+
+`dev.redstone_dust_order.tools.SimPaletteDesign` is the reproducible derivation
+of the default `sim_readable` palette: anchored max-min dispersion in OKLab over
+the simulator's Fourier colours, bounded in hue/chroma/lightness so the result
+stays recognisably the simulator. It prints the metrics and a bake-ready `int[]`
+and writes a swatch-comparison PNG plus a table PNG. The shipped
+`SimReadablePalette.COLORS` is its output at `0.22 … hue 20 0.05`; if you re-run
+it with different parameters you must re-bake the constants and update the
+bounds pinned in `SimReadablePaletteTest`. Its `labOf` is the single OKLab
+implementation the verification tests reuse.
+
+```
+java -cp <test-classpath> dev.redstone_dust_order.tools.SimPaletteDesign <radius> <outPrefix> [hue [tolDeg [chromaCap]]]
+```
 
 ## Open questions
 

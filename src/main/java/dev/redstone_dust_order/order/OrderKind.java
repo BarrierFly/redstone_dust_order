@@ -15,17 +15,26 @@
 package dev.redstone_dust_order.order;
 
 /**
- * The three built-in ways to turn an update-order index into a colour.
+ * The four built-in ways to turn an update-order index into a colour.
  *
- * <p>All three are pure functions of the order index, so switching between them
+ * <p>All four are pure functions of the order index, so switching between them
  * never touches the lookup table and never needs the table to be rebuilt.
  */
 public enum OrderKind
 {
 	/**
-	 * Default. Six hand-picked, deliberately far-apart colours for the orders
-	 * that cover ~97% of all positions, plus a calm low-saturation family for the
-	 * ~3% of positions where the neat 3-group structure breaks down.
+	 * Default. The simulator's Fourier colours respaced for readability: every
+	 * one of the 60 orders keeps its simulator colour family (hue and muted
+	 * saturation bounded) but gains a lightness/value spread that pulls the
+	 * crowded cloud apart. See {@link SimReadablePalette}.
+	 */
+	SIM_READABLE("sim_readable"),
+
+	/**
+	 * Six hand-picked, deliberately far-apart colours for the orders that cover
+	 * ~97% of all positions, plus a calm low-saturation family for the ~3% of
+	 * positions where the neat 3-group structure breaks down. Maximum contrast,
+	 * but no resemblance to the simulator.
 	 */
 	HIGH_CONTRAST("high_contrast"),
 
@@ -71,6 +80,8 @@ public enum OrderKind
 	public Palette palette()
 	{
 		switch (this) {
+			case SIM_READABLE:
+				return new SimReadablePalette();
 			case HIGH_CONTRAST:
 				return new HighContrastPalette();
 			case GROUP3:

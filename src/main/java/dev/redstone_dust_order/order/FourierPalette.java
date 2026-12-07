@@ -22,7 +22,8 @@ package dev.redstone_dust_order.order;
  * which order you are looking at — the one the design notes call an
  * <em>exploration</em> mode, and not the default, because some of those 60
  * colours land only 9 apart in RGB. On a thin, shaded dust line you will not
- * tell them apart; use {@link HighContrastPalette} for that.
+ * tell them apart; use {@link SimReadablePalette} (the default, same colours
+ * respaced) or {@link HighContrastPalette} for that.
  *
  * <p>The trigonometry here only runs while the palette is being built, never on
  * the render path. See {@code README} for the derivation.

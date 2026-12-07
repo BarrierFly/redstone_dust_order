@@ -1,7 +1,8 @@
 {
   "redstone_dust_order.key.toggle": "Toggle redstone update-order colouring",
 
-  "redstone_dust_order.palette.high_contrast": "High contrast (default)",
+  "redstone_dust_order.palette.sim_readable": "Simulator readable (default)",
+  "redstone_dust_order.palette.high_contrast": "High contrast",
   "redstone_dust_order.palette.group3": "3-group (simulator)",
   "redstone_dust_order.palette.fourier": "Update order (simulator, exploration)",
 
@@ -14,7 +15,7 @@
   "redstone_dust_order.command.enabled": "Redstone update-order colouring enabled.",
   "redstone_dust_order.command.disabled": "Redstone update-order colouring disabled.",
   "redstone_dust_order.command.palette_set": "Palette set to %s.",
-  "redstone_dust_order.command.unknown_palette": "Unknown palette '%s'. Try high_contrast, group3 or fourier.",
+  "redstone_dust_order.command.unknown_palette": "Unknown palette '%s'. Try sim_readable, high_contrast, group3 or fourier.",
   "redstone_dust_order.command.alpha_set": "Alpha set to %s (0 = vanilla colour only, 1 = order colour only).",
   "redstone_dust_order.command.saved": "Saved.",
   "redstone_dust_order.command.check_no_player": "No player to check — standing in a world would let /rsusoc check re-derive the model for your position.",

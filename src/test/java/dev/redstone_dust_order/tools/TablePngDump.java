@@ -53,8 +53,8 @@ public final class TablePngDump
 	{
 		File out = new File(args.length > 0 ? args[0] : "order-table.png");
 
-		OrderKind kind = args.length > 1 ? OrderKind.byId(args[1]) : OrderKind.HIGH_CONTRAST;
-		if (kind == null) kind = OrderKind.HIGH_CONTRAST;
+		OrderKind kind = args.length > 1 ? OrderKind.byId(args[1]) : OrderKind.SIM_READABLE;
+		if (kind == null) kind = OrderKind.SIM_READABLE;
 
 		OrderTable table = OrderTable.get();
 		Palette palette = kind.palette();

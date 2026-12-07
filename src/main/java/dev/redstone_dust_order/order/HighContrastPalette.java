@@ -15,8 +15,10 @@
 package dev.redstone_dust_order.order;
 
 /**
- * Default palette: 6 loud, deliberately far-apart colours for the orders that
- * cover ~97% of all positions, plus a quiet family for the remaining ~3%.
+ * Maximum-contrast palette: 6 loud, deliberately far-apart colours for the
+ * orders that cover ~97% of all positions, plus a quiet family for the remaining
+ * ~3%. Trades all resemblance to the simulator for raw separation; the default
+ * is {@link SimReadablePalette}, which keeps the simulator's look instead.
  *
  * <h2>Why hand-picked and not machine-maximised</h2>
  *

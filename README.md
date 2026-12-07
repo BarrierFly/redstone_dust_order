@@ -36,20 +36,35 @@ Redstone torches, repeaters and comparators are deliberately untouched.
 
 ## Palettes
 
-Three built in, switchable at runtime. The default is the readable one.
+Four built in, switchable at runtime. The default keeps the simulator's look
+but makes it readable.
 
 | | |
 |---|---|
-| **High contrast** (default) | 6 loud, far-apart colours for the orders covering ~97% of all blocks, plus a quiet grey-blue family for the rest. |
+| **Simulator readable** (default) | The simulator's Fourier colours, respaced: all 60 orders keep their colour family (hue within 20°, muted saturation) but gain a lightness/value spread that pulls the crowded cloud apart. |
+| **High contrast** | 6 loud, far-apart colours for the orders covering ~97% of all blocks, plus a quiet grey-blue family for the rest. Maximum contrast, no resemblance to the simulator. |
 | **3 group** | The browser simulator's mode: 3 hues × 2 shades for the six main patterns, one grey for everything else. |
-| **Update order** | The simulator's Fourier embedding — all 60 orders get their own colour. Faithful, but **exploration only**: some of those 60 colours are only ~8 apart in RGB, which no thin dust line will ever resolve. |
+| **Update order** | The simulator's Fourier embedding, unmodified — all 60 orders get their own colour. Faithful, but **exploration only**: some of those 60 colours are only ~8 apart in RGB, which no thin dust line will ever resolve. |
 
-Why the default is not the pretty one: the design notes measured the Fourier
-palette and found a pair of orders whose colours differ by 9/255 — one of them
-covering 24.3% of all blocks. Picked by hand and then *verified* over every
-uniform gain vanilla applies to the neutral dust texture (grey levels
-254/235/217 → gains 0.996/0.920/0.851), the default palette's worst pair is 112.8
-apart. There is a test that fails if anyone edits it into mush.
+Why the default is a respaced simulator and not the raw one: the design notes
+measured the Fourier palette and found a pair of orders whose colours differ by
+9/255 — one of them covering 24.3% of all blocks. The default starts from those
+same Fourier colours and moves each only within a bounded perceptual
+neighbourhood (hue ±20°, chroma ±0.05, OKLab radius 0.22), maximising the
+smallest pairwise distance under every uniform gain vanilla applies to the
+neutral dust texture (grey levels 254/235/217 → gains 0.996/0.920/0.851).
+Measured worst pair: 27.4 apart across all 60 orders (Fourier: 7.7) and 63.0
+across the six main orders (Fourier: 26.4). The derivation is reproducible with
+the test-scope tool `SimPaletteDesign`, and tests fail if anyone edits the
+palette out of its neighbourhood or into mush.
+
+In the swatch sheet below, the left half is the simulator's Fourier colours and
+the right half the default; top row at full brightness, bottom row under the
+darkest texture gain. The second image is the default over the whole
+`(mode, A, B)` space.
+
+![Simulator anchors vs the respaced default](docs/palette-sim_readable.png)
+![The default palette over the whole (mode,A,B) space](docs/table-sim_readable.png)
 
 ## Alpha
 
@@ -62,7 +77,7 @@ sense of signal strength while still reading the pattern. `0` is pure vanilla.
 ```
 /rsusoc                      current settings, order count, config path
 /rsusoc on | off             toggle
-/rsusoc palette <name>       high_contrast | group3 | fourier
+/rsusoc palette <name>       sim_readable | high_contrast | group3 | fourier
 /rsusoc alpha <0.0 - 1.0>    blend factor
 /rsusoc check                re-derive the model for where you are standing
 ```

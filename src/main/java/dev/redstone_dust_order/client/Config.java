@@ -32,15 +32,15 @@ import net.fabricmc.loader.api.FabricLoader;
  * six supported Minecraft versions.
  *
  * <p>Defaults follow the design: off until the player binds the key and turns it
- * on, the readable high-contrast palette, and full replacement of the vanilla
- * tint ({@code alpha = 1}).
+ * on, the simulator-readable palette, and full replacement of the vanilla tint
+ * ({@code alpha = 1}).
  */
 public final class Config
 {
 	private static final String FILE_NAME = "redstone_dust_order.properties";
 
 	public static final boolean DEFAULT_ENABLED = false;
-	public static final OrderKind DEFAULT_KIND = OrderKind.HIGH_CONTRAST;
+	public static final OrderKind DEFAULT_KIND = OrderKind.SIM_READABLE;
 	public static final float DEFAULT_ALPHA = 1.0f;
 
 	private static final String KEY_ENABLED = "enabled";

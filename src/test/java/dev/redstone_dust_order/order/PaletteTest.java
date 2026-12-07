@@ -25,8 +25,9 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Guards the palettes: the simulator-derived ones must reproduce the colours
- * recorded in the design notes exactly, and the hand-picked default must stay
- * readable.
+ * recorded in the design notes exactly, and the hand-picked high-contrast
+ * palette must stay readable. The simulator-readable default is pinned
+ * separately in {@link SimReadablePaletteTest}.
  */
 class PaletteTest
 {
@@ -107,7 +108,7 @@ class PaletteTest
 	}
 
 	@Test
-	@DisplayName("the default palette separates its six main colours")
+	@DisplayName("the high-contrast palette separates its six main colours")
 	void highContrastStaysReadable()
 	{
 		// Measured over every uniform gain vanilla applies to the neutral dust
@@ -117,7 +118,7 @@ class PaletteTest
 	}
 
 @Test
-	@DisplayName("the default palette is opaque, with six distinct main colours")
+	@DisplayName("the high-contrast palette is opaque, with six distinct main colours")
 	void highContrastIsOpaque()
 	{
 		OrderTable table = OrderTable.get();
@@ -137,7 +138,7 @@ class PaletteTest
 	}
 
 	@Test
-	@DisplayName("the default palette uses all five rare slate steps at the documented band starts")
+	@DisplayName("the high-contrast palette uses all five rare slate steps at the documented band starts")
 	void highContrastRareBandsUseAllFiveSteps()
 	{
 		OrderTable table = OrderTable.get();
@@ -177,6 +178,7 @@ class PaletteTest
 	@DisplayName("palettes are reachable by id and unknown ids do not throw")
 	void kindLookup()
 	{
+		assertEquals(OrderKind.SIM_READABLE, OrderKind.byId("sim_readable"));
 		assertEquals(OrderKind.HIGH_CONTRAST, OrderKind.byId("high_contrast"));
 		assertEquals(OrderKind.HIGH_CONTRAST, OrderKind.byId("HIGH_CONTRAST"));
 		assertEquals(OrderKind.GROUP3, OrderKind.byId("group3"));
